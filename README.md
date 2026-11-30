@@ -31,12 +31,15 @@ so the two read as a family.
 
 ```
 My Playstore/
-├── index.html            the whole page shell
+├── index.html            the storefront
+├── admin.html            dev panel — catalog editor + apps.js exporter
 ├── assets/
 │   ├── logo.svg          the T mark (header)
 │   ├── icon.svg          square icon (favicon)
-│   ├── style.css         all styling
-│   └── app.js            search, categories, detail pages, install flow
+│   ├── style.css         store styling
+│   ├── app.js            search, categories, detail pages, install flow
+│   ├── admin.css         dev panel styling
+│   └── admin.js          dev panel logic
 ├── data/
 │   └── apps.js           ← YOUR CATALOG. edit only this file.
 ├── apks/                 put .apk files here
@@ -131,6 +134,48 @@ matter. Everything else has a sensible default.
 
 **To publish a new version:** overwrite the `.apk` file, then bump `version`
 and `updated`. That's it.
+
+---
+
+## Dev panel — `admin.html`
+
+There is a catalog editor at **`admin.html`**. Open it the same way you open
+the store (double-click, or `http://localhost:8099/admin.html`).
+
+It is a **local generator, not a remote admin**. It has no backend and no login,
+because it has nothing to log in to: it never writes to the server. It edits the
+catalog in your browser and hands you a finished `data/apps.js` to drop in.
+
+**What it does**
+
+- add, edit, duplicate, delete and reorder apps
+- live preview of the hero banner and list row as you type
+- validation: required fields, ID format, duplicate IDs, `.apk` paths, rating range
+- **drag an `.apk` onto the APK field** — it fills the path and reads the real
+  file size, and suggests an ID/package from the filename
+- **drag a `.png` onto the icon field** — fills the icon path
+- `Import apps.js…` to load an existing file and edit it
+- autosaves a draft to this browser's `localStorage`, so a refresh loses nothing
+- `Generate apps.js` shows the file, with Copy and Download
+
+**Workflow**
+
+1. Edit in the panel.
+2. `Generate apps.js` → **Download**.
+3. Replace `data/apps.js` in the project with the downloaded file.
+4. Put the APK in `apks/` and the icon in `icons/` on the server.
+5. Reload the store.
+
+**Notes**
+
+- The draft lives in *your* browser. On another machine the panel opens with the
+  apps from `data/apps.js` instead — that is expected.
+- `Discard local draft` throws the draft away and reloads the file.
+- Export is blocked while any app has a validation error, so you cannot generate
+  a broken catalog.
+- If you do deploy `admin.html`, it is harmless (it cannot change anything), but
+  it carries `<meta name="robots" content="noindex">`. Nothing on the public
+  store links to it.
 
 ---
 

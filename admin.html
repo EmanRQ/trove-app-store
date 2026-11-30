@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#09090b" />
+<title>Trove — Dev Panel</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/admin.css" />
+</head>
+<body class="adm-body">
+
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="adm-top">
+  <div class="adm-top-inner">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="34" height="22" />
+      <span class="brand-text">
+        <strong>Trove</strong>
+        <small>dev panel</small>
+      </span>
+    </a>
+
+    <div class="adm-top-actions">
+      <span class="adm-flag" id="save-state">nothing is uploaded</span>
+      <a class="btn ghost btn-sm" href="index.html" target="_blank" rel="noopener">View store ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="adm" id="adm">
+
+  <aside class="adm-side">
+    <div class="adm-side-head">
+      <h2>Apps <span class="adm-count" id="app-count">0</span></h2>
+      <button class="btn btn-sm" id="btn-new" type="button">+ New</button>
+    </div>
+
+    <ul class="adm-list" id="app-list"></ul>
+
+    <div class="adm-health" id="health"></div>
+
+    <div class="adm-side-foot">
+      <button class="adm-link" id="btn-import" type="button">Import apps.js…</button>
+      <button class="adm-link" id="btn-reset" type="button">Discard local draft</button>
+      <input type="file" id="file-import" accept=".js,.txt,text/javascript" hidden />
+    </div>
+  </aside>
+
+  <section class="adm-main" id="editor" hidden>
+
+    <div class="adm-editor-head">
+      <div>
+        <h1 id="ed-title">Test App</h1>
+        <p class="adm-sub" id="ed-sub">#/app/test-app</p>
+      </div>
+      <div class="adm-editor-actions">
+        <button class="btn ghost btn-sm" id="btn-move-up" type="button" title="Move up">↑</button>
+        <button class="btn ghost btn-sm" id="btn-move-down" type="button" title="Move down">↓</button>
+        <button class="btn ghost btn-sm" id="btn-duplicate" type="button">Duplicate</button>
+        <button class="btn ghost btn-sm danger" id="btn-delete" type="button">Delete</button>
+      </div>
+    </div>
+
+    <div class="adm-grid">
+
+      <label class="fld">
+        <span class="fld-lbl">Name <b class="req">*</b></span>
+        <input id="f-name" type="text" autocomplete="off" placeholder="Orbit Dash" />
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">ID <b class="req">*</b></span>
+        <input id="f-id" type="text" autocomplete="off" spellcheck="false" placeholder="orbit-dash" />
+        <span class="fld-hint">used in the link: <code>#/app/&lt;id&gt;</code></span>
+      </label>
+
+      <label class="fld span-2">
+        <span class="fld-lbl">Tagline</span>
+        <input id="f-tagline" type="text" autocomplete="off" placeholder="One line that sells the app." />
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">Developer</span>
+        <input id="f-developer" type="text" autocomplete="off" placeholder="Eman Science" />
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">Category <b class="req">*</b></span>
+        <input id="f-category" type="text" list="cat-list" autocomplete="off" placeholder="Games" />
+        <datalist id="cat-list"></datalist>
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">Version <b class="req">*</b></span>
+        <input id="f-version" type="text" autocomplete="off" placeholder="1.0.0" />
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">Updated <b class="req">*</b></span>
+        <input id="f-updated" type="date" />
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">Size <b class="req">*</b></span>
+        <input id="f-size" type="text" autocomplete="off" placeholder="38 MB" />
+      </label>
+
+      <label class="fld">
+        <span class="fld-lbl">Min Android</span>
+        <input id="f-minandroid" type="text" autocomplete="off" placeholder="8.0" />
+      </label>
+
+      <label class="fld span-2">
+        <span class="fld-lbl">APK path <b class="req">*</b></span>
+        <div class="drop-wrap" id="drop-apk">
+          <input id="f-apk" type="text" autocomplete="off" spellcheck="false" placeholder="apks/orbit-dash.apk" />
+          <div class="drop-hint">drop an .apk here to fill path + size</div>
+        </div>
+      </label>
+
+      <label class="fld span-2">
+        <span class="fld-lbl">Icon path</span>
+        <div class="drop-wrap" id="drop-icon">
+          <input id="f-icon" type="text" autocomplete="off" spellcheck="false" placeholder="icons/orbit-dash.png  (blank = letter tile)" />
+          <div class="drop-hint">drop a png here</div>
+        </div>
+      </label>
+
+      <div class="fld span-2">
+        <span class="fld-lbl">Description</span>
+        <textarea id="f-description" rows="6" placeholder="First paragraph.&#10;&#10;Second paragraph."></textarea>
+        <span class="fld-hint">leave a blank line between paragraphs</span>
+      </div>
+
+      <label class="fld span-2">
+        <span class="fld-lbl">What's new</span>
+        <textarea id="f-whatsnew" rows="3" placeholder="• Something new&#10;• Bug fixes"></textarea>
+      </label>
+
+      <div class="adm-grid-3">
+        <label class="fld">
+          <span class="fld-lbl">Rating</span>
+          <input id="f-rating" type="number" min="0" max="5" step="0.1" placeholder="4.7" />
+        </label>
+        <label class="fld">
+          <span class="fld-lbl">Ratings count</span>
+          <input id="f-ratingcount" type="number" min="0" step="1" placeholder="214" />
+        </label>
+        <label class="fld">
+          <span class="fld-lbl">Downloads</span>
+          <input id="f-downloads" type="text" autocomplete="off" placeholder="2K+" />
+        </label>
+      </div>
+
+      <label class="fld span-2">
+        <span class="fld-lbl">Package name</span>
+        <input id="f-package" type="text" autocomplete="off" spellcheck="false" placeholder="science.eman.orbitdash" />
+      </label>
+
+      <label class="fld span-2">
+        <span class="fld-lbl">Tags</span>
+        <input id="f-tags" type="text" autocomplete="off" placeholder="Arcade, Offline, No ads" />
+        <span class="fld-hint">comma separated</span>
+      </label>
+
+      <div class="fld span-2">
+        <span class="fld-lbl">Screenshots</span>
+        <textarea id="f-screenshots" rows="3" placeholder="screenshots/orbit-dash-1.png&#10;screenshots/orbit-dash-2.png"></textarea>
+        <span class="fld-hint">one path per line</span>
+      </div>
+
+      <label class="fld span-2 check">
+        <input id="f-featured" type="checkbox" />
+        <span>Feature this app in the banner on the store home page</span>
+      </label>
+
+    </div>
+
+    <div class="adm-preview-block">
+      <div class="adm-block-head">
+        <h3>Preview</h3>
+        <span class="fld-hint">how it will look on the store</span>
+      </div>
+      <div class="adm-preview" id="preview"></div>
+    </div>
+
+    <div class="adm-issues" id="issues" hidden></div>
+
+    <div class="adm-actionbar">
+      <div class="adm-actionbar-note" id="actionbar-note">All changes are saved in this browser.</div>
+      <button class="btn" id="btn-export" type="button">Generate apps.js</button>
+    </div>
+
+  </section>
+
+  <section class="adm-empty" id="empty-state" hidden>
+    <div class="adm-empty-inner">
+      <h1>No apps yet</h1>
+      <p>Create your first entry to start building the catalog.</p>
+      <button class="btn" id="btn-new-2" type="button">+ New app</button>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="export-dialog" class="adm-dialog">
+  <div class="adm-dialog-head">
+    <h2>data/apps.js</h2>
+    <span class="fld-hint" id="export-meta"></span>
+  </div>
+  <pre class="adm-code" id="export-code"></pre>
+  <div class="adm-dialog-foot">
+    <button class="btn ghost" id="btn-copy" type="button">Copy</button>
+    <button class="btn" id="btn-download" type="button">Download apps.js</button>
+    <button class="btn ghost" id="btn-close-dialog" type="button">Close</button>
+  </div>
+  <ol class="adm-steps">
+    <li>Download the file (or copy it).</li>
+    <li>Replace <code>data/apps.js</code> in the project with it.</li>
+    <li>Upload the APKs and icons to <code>apks/</code> and <code>icons/</code>.</li>
+  </ol>
+</dialog>
+
+<script src="data/apps.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
