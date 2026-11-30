@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#09090b" />
+<title>Trove — apps by eman.science</title>
+<meta name="description" content="Trove: download games and apps made by Eman. Direct APK install, no account needed." />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon.svg" />
+<link rel="mask-icon" href="assets/icon.svg" color="#7c3aed" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="Trove — home">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="40" height="26" />
+      <span class="brand-text">
+        <strong>Trove</strong>
+        <small>eman.science</small>
+      </span>
+    </a>
+
+    <div class="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="search" placeholder="Search apps &amp; games" autocomplete="off" aria-label="Search apps and games" />
+      <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="chips" id="chips" aria-label="Categories"></nav>
+</header>
+
+<main id="home">
+  <!-- iOS notice, injected -->
+  <div id="ios-notice"></div>
+
+  <section id="hero" class="hero-slot" aria-label="Featured app"></section>
+
+  <section id="rail-section" class="section" hidden>
+    <div class="section-head">
+      <h2>New &amp; recommended</h2>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section id="grid-section" class="section" hidden>
+    <div class="section-head">
+      <h2 id="grid-title">All apps</h2>
+      <span class="count" id="grid-count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="empty" class="empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <h3>No results</h3>
+    <p>Try a different name or category.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><strong>Trove</strong> — every app I make, in one place.</p>
+  <p class="muted">Made by Eman using DeepSeek · Android only · direct APK downloads. You may need to allow installs from this site.</p>
+</footer>
+
+<!-- App detail overlay -->
+<div id="detail" class="detail" hidden aria-hidden="true"></div>
+
+<!-- Install help sheet -->
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="sheet-backdrop" data-sheet-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script src="data/apps.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

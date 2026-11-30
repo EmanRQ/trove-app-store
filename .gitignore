@@ -1,0 +1,14 @@
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local preview / test artifacts
+.playwright-cli/
+.preview-*.png
+.p-*.png
+
+# APKs are large binaries. They live on the web server, not in git.
+# If you do want to version one anyway, force it:
+#   git add -f apks/your-app.apk
+apks/*.apk
